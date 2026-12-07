@@ -4,6 +4,8 @@ import { useAuth } from '@/context/AuthContext'
 import { DEMO_USERS } from '@/mocks/mockApi'
 import { USE_MOCKS } from '@/config'
 import { ROLES } from '@/utils/roles'
+import Logo from '@/components/ui/Logo'
+import TopoLines from '@/components/ui/TopoLines'
 
 export default function Login() {
   const { user, login } = useAuth()
@@ -30,40 +32,49 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      <form className="login-card" onSubmit={handleSubmit}>
-        <h1>💧 Escurrimiento superficial</h1>
-        <p className="muted">Inicia sesión para continuar</p>
-        <label className="field">
-          <span>Correo</span>
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </label>
-        <label className="field">
-          <span>Contraseña</span>
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" className="primary" disabled={loading}>
-          {loading ? 'Entrando…' : 'Entrar'}
-        </button>
+      <TopoLines />
+      <div className="login-content">
+        <Logo light />
+        <h1>
+          Entiende el agua <strong>de tus terrenos.</strong>
+        </h1>
+
+        <form className="login-card" onSubmit={handleSubmit}>
+          <label className="field">
+            <span>Correo</span>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label className="field">
+            <span>Contraseña</span>
+            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+          </label>
+          {error && <p className="error">{error}</p>}
+          <button type="submit" className="primary big" disabled={loading}>
+            {loading ? 'Entrando…' : 'Entrar'}
+          </button>
+        </form>
 
         {USE_MOCKS && (
           <div className="demo-users">
-            <small className="muted">Cuentas de demostración (clic para llenar):</small>
-            {DEMO_USERS.map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => {
-                  setEmail(u.email)
-                  setPassword(u.password)
-                }}
-              >
-                {ROLES[u.role]} — {u.email}
-              </button>
-            ))}
+            <small>Cuentas de demostración:</small>
+            <div className="chips">
+              {DEMO_USERS.map((u) => (
+                <button
+                  key={u.id}
+                  type="button"
+                  className="chip"
+                  onClick={() => {
+                    setEmail(u.email)
+                    setPassword(u.password)
+                  }}
+                >
+                  {ROLES[u.role]}
+                </button>
+              ))}
+            </div>
           </div>
         )}
-      </form>
+      </div>
     </div>
   )
 }

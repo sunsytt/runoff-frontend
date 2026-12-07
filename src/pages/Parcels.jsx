@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { listParcels, deleteParcel } from '@/api/parcels'
 import { useAuth } from '@/context/AuthContext'
-import { formatArea } from '@/utils/geo'
+import ParcelCard from '@/components/ui/ParcelCard'
+import SiteFooter from '@/components/ui/SiteFooter'
 
 export default function Parcels() {
   const { can } = useAuth()
@@ -22,34 +23,28 @@ export default function Parcels() {
   }
 
   return (
-    <div className="page">
-      <div className="page-header">
-        <h1>Parcelas</h1>
-        {can('parcel:write') && (
-          <Link to="/parcels/new" className="button primary">
-            Nueva parcela
-          </Link>
-        )}
-      </div>
-
-      {loading && <p>Cargando…</p>}
-      {!loading && parcels.length === 0 && <p>Aún no hay parcelas.{can('parcel:write') ? ' Crea la primera.' : ''}</p>}
-
-      <ul className="parcel-list">
-        {parcels.map((p) => (
-          <li key={p.id}>
-            <Link to={`/parcels/${p.id}`}>
-              <strong>{p.name}</strong>
-              <span>{formatArea(p.areaM2)}</span>
+    <div className="home">
+      <div className="home-section">
+        <p className="eyebrow">Parcelas</p>
+        <div className="section-head">
+          <h2>Todas las parcelas</h2>
+          {can('parcel:write') && (
+            <Link to="/parcels/new" className="button primary">
+              Nueva parcela
             </Link>
-            {can('parcel:write') && (
-              <button type="button" onClick={() => handleDelete(p.id)}>
-                Eliminar
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
+          )}
+        </div>
+
+        {loading && <p>Cargando…</p>}
+        {!loading && parcels.length === 0 && <p className="muted">Aún no hay parcelas.{can('parcel:write') ? ' Crea la primera.' : ''}</p>}
+
+        <div className="parcel-grid">
+          {parcels.map((p) => (
+            <ParcelCard key={p.id} parcel={p} onDelete={can('parcel:write') ? handleDelete : undefined} />
+          ))}
+        </div>
+      </div>
+      <SiteFooter />
     </div>
   )
 }
