@@ -6,14 +6,6 @@ import { gridToPngDataUrl } from './raster'
 const KEYS = { parcels: 'mock_parcels', inputs: 'mock_inputs', sims: 'mock_simulations' }
 const delay = (ms = 150) => new Promise((resolve) => setTimeout(resolve, ms))
 
-const USERS = [
-  { id: '1', name: 'Ana Admin', email: 'admin@demo.mx', password: 'demo123', role: 'admin' },
-  { id: '2', name: 'Tomás Técnico', email: 'tecnico@demo.mx', password: 'demo123', role: 'technician' },
-  { id: '3', name: 'Hilda Hidróloga', email: 'analista@demo.mx', password: 'demo123', role: 'analyst' },
-  { id: '4', name: 'Paco Productor', email: 'productor@demo.mx', password: 'demo123', role: 'producer' },
-  { id: '5', name: 'Carla Consulta', email: 'consulta@demo.mx', password: 'demo123', role: 'viewer' },
-]
-export const DEMO_USERS = USERS.map(({ password, ...u }) => ({ ...u, password }))
 
 const DEFAULT_INPUTS = {
   soil: { texture: 'Franco', hydroGroup: 'B', infiltrationMmH: 15, source: 'estimated' },
@@ -120,15 +112,6 @@ function getInputsSync(parcelId) {
 }
 
 export const mockApi = {
-  // ----- Auth -----
-  async login(email, password) {
-    await delay()
-    const user = USERS.find((u) => u.email === email.trim().toLowerCase() && u.password === password)
-    if (!user) throw new Error('Credenciales inválidas')
-    const { password: _pw, ...safe } = user
-    return { token: `mock-token-${user.id}`, user: safe }
-  },
-
   // ----- Parcelas -----
   async listParcels() {
     await delay()
